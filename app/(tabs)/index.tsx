@@ -1,23 +1,24 @@
-import useTheme from "@/hooks/useTheme";
+import { createHomeStyles } from "@/assets/styles/home.style";
+import useTheme, { ColorScheme } from "@/hooks/useTheme";
 import { Link } from "expo-router";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Header from "@/components/Header";
 
 export default function Index() {
-  const { toggleDarkMode } = useTheme();
+  const { toggleDarkMode, colors } = useTheme();
+  const homeStyles = createHomeStyles(colors);
   return (
-    <View style={styles.container}>
-      <Text>Edit app/index.tsx to edit this miyau .</Text>
-      <TouchableOpacity onPress={ toggleDarkMode }>
-        <Text>toggle the mode</Text>
-      </TouchableOpacity>
-    </View>
+    <LinearGradient colors={ colors.gradients.background } style={ homeStyles.container }>
+      <StatusBar barStyle={ colors.statusBarStyle } />
+      <SafeAreaView style={homeStyles.safeArea}>
+        <Header />
+        <Text>Edit app/index.tsx to edit this miyau .</Text>
+        <TouchableOpacity onPress={toggleDarkMode}>
+          <Text>toggle the mode</Text>
+        </TouchableOpacity>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});
