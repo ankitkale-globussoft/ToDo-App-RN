@@ -35,16 +35,17 @@ const Header = () => {
           </Text>
         </View>
       </View>
-      {totalCount > 0 && (
+      
         <View style={homeStyles.progressContainer}>
             <View style={homeStyles.progressBarContainer}>
                 <View style={homeStyles.progressBar}>
                     <LinearGradient colors={colors.gradients.success}
                     style={[homeStyles.progressFill, { width: `${progressPercentage}%` }]} />
                 </View>
+                <Text style={homeStyles.progressText}>{ Math.round(progressPercentage) }%</Text>
             </View>
         </View>
-      )}
+      
     </View>
   );
 };

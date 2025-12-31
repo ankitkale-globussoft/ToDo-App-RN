@@ -68,4 +68,3 @@ in this we can pass barStyle and according to which it will behave
 now in the root we can create a components folder to store our components here
 
 
----- left at 1:37:29 -- 

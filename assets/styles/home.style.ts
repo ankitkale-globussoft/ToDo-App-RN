@@ -147,9 +147,9 @@ export const createHomeStyles = (colors: ColorScheme) => {
       marginTop: 2,
     },
     checkboxInner: {
-      width: 32,
-      height: 32,
-      borderRadius: 16,
+      width: 42,
+      height: 42,
+      borderRadius: 20,
       borderWidth: 2,
       justifyContent: "center",
       alignItems: "center",
